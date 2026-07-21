@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "napc"
+version = "0.1.0"
+description = "Neural Adaptive Path Computing — a hardware-agnostic, edge-compute AI self-driving stack"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek Mittal" }]
+keywords = ["self-driving", "autonomous-driving", "edge-computing", "adas", "perception", "motion-planning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6.0"]
+onnx = ["onnxruntime>=1.16"]
+dev = ["pytest>=7.0", "pyyaml>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/aabhimittal/self-driving-tech"
+Repository = "https://github.com/aabhimittal/self-driving-tech"
+
+[project.scripts]
+napc-demo = "napc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["napc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
