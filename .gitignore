@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.onnx
+*.engine
+*.tflite
+telemetry*.jsonl
+.DS_Store
+
+# skill-creator optimization scaffolding (transient)
+.claude/skills/*-workspace/
