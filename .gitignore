@@ -1,19 +1,38 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
-.eggs/
+*.egg
 build/
 dist/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
+.eggs/
+
+# Virtual environments
 .venv/
 venv/
+env/
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Generated artifacts
+*.log
+outputs/
+telemetry*.jsonl
+
+# Model / runtime artifacts (NAPC edge backends)
 *.onnx
 *.engine
 *.tflite
-telemetry*.jsonl
-.DS_Store
 
 # skill-creator optimization scaffolding (transient)
 .claude/skills/*-workspace/

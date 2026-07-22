@@ -100,10 +100,29 @@ welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Working with Claude
 
-This repo ships a Claude skill at
-[`.claude/skills/napc-dev/`](.claude/skills/napc-dev) that teaches AI assistants
-the architecture and the correct extension patterns, so contributions stay at
-the right seams. Claude Code picks it up automatically.
+This repo ships Claude skills at
+[`.claude/skills/napc-dev/`](.claude/skills/napc-dev) (NAPC) and
+[`.claude/skills/facial-antifraud/`](.claude/skills/facial-antifraud) (FaceSentry)
+that teach AI assistants each project's architecture and the correct extension
+patterns, so contributions stay at the right seams. Claude Code picks them up
+automatically.
+
+## Also in this repository: FaceSentry
+
+Alongside NAPC, this repo hosts **FaceSentry** — an AI facial-recognition system
+with a novel physiological–spectral anti-fraud / **liveness** stage that rejects
+printed-photo, replayed-video, 3D-mask and deepfake presentation attacks. It is an
+independent project with its own package (`src/facesentry/`), tests, and Claude
+skill; the two share only packaging and CI.
+
+- Overview & quickstart: [`docs/facesentry/README.md`](docs/facesentry/README.md)
+- Method write-up: [`docs/facesentry/novel-techniques.md`](docs/facesentry/novel-techniques.md)
+- Architecture: [`docs/facesentry/architecture.md`](docs/facesentry/architecture.md)
+
+```bash
+pip install -e ".[dev]"     # installs both napc and facesentry
+facesentry demo -v          # FaceSentry: verify genuine vs every attack family
+```
 
 ## License
 

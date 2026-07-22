@@ -5,12 +5,23 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "napc"
 version = "0.1.0"
-description = "Neural Adaptive Path Computing — a hardware-agnostic, edge-compute AI self-driving stack"
+description = "Neural Adaptive Path Computing — a hardware-agnostic, edge-compute AI self-driving stack (monorepo also hosting the FaceSentry facial-recognition anti-fraud project)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Abhishek Mittal" }]
-keywords = ["self-driving", "autonomous-driving", "edge-computing", "adas", "perception", "motion-planning"]
+keywords = [
+    "self-driving",
+    "autonomous-driving",
+    "edge-computing",
+    "adas",
+    "perception",
+    "motion-planning",
+    "facial-recognition",
+    "anti-fraud",
+    "liveness-detection",
+    "presentation-attack-detection",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -25,6 +36,7 @@ dependencies = [
 [project.optional-dependencies]
 yaml = ["pyyaml>=6.0"]
 onnx = ["onnxruntime>=1.16"]
+images = ["Pillow>=9.0"]
 dev = ["pytest>=7.0", "pyyaml>=6.0"]
 
 [project.urls]
@@ -33,9 +45,15 @@ Repository = "https://github.com/aabhimittal/self-driving-tech"
 
 [project.scripts]
 napc-demo = "napc.cli:main"
+facesentry = "facesentry.cli:main"
 
+# Monorepo: the NAPC package lives at the repo root (napc/) and the FaceSentry
+# package lives under src/ (src/facesentry/). Search both roots.
 [tool.setuptools.packages.find]
-include = ["napc*"]
+where = [".", "src"]
+include = ["napc*", "facesentry*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

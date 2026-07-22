@@ -1,0 +1,10 @@
+# Core runtime dependency
+numpy>=1.21
+
+# Optional: only needed to load/verify real image or video frames.
+# Install with:  pip install -r requirements.txt  (then, if desired)
+#                pip install ".[images]"
+# Pillow>=9.0
+
+# Development / testing
+pytest>=7.0
