@@ -121,9 +121,25 @@ regressions, **not** field accuracy. Validating on real presentation-attack data
 
 FaceSentry is designed to be swapped part-by-part:
 
-- **Recognition** — the numpy embedder is a placeholder. Implement `FaceEmbedder.
-  embed()` with a real backbone (ArcFace, FaceNet) returning an L2-normalised
-  vector; `FaceGallery` and the pipeline are unchanged.
+- **Recognition** — the numpy embedder is a placeholder for demos. For real use,
+  drop in a trained backbone via `OnnxFaceEmbedder`
+  ([`src/facesentry/deep_embeddings.py`](../../src/facesentry/deep_embeddings.py)),
+  which wraps any ONNX ArcFace/FaceNet model behind the same interface:
+
+  ```bash
+  pip install ".[onnx]"     # onnxruntime
+  ```
+  ```python
+  from facesentry import FaceVerifier
+  from facesentry.deep_embeddings import OnnxFaceEmbedder
+
+  embedder = OnnxFaceEmbedder.arcface("models/arcface_r100.onnx")   # 112x112, BGR
+  verifier = FaceVerifier(embedder=embedder, recognition_threshold=0.35)
+  ```
+  Detect + align faces upstream (RetinaFace/MTCNN) and pass the aligned crop; the
+  embedder handles preprocess → infer → L2-normalise. `FaceGallery` and the whole
+  liveness pipeline are unchanged. To use another model, implement any object with
+  an L2-normalised `embed(clip_or_image)` and pass it as `embedder=`.
 - **Operating point** — tune `FusionConfig` weights / `logistic_bias` against your
   labelled data to hit a target false-accept rate.
 - **New cues** — each signal lives in its own module (`rppg`, `frequency`,
@@ -139,13 +155,30 @@ pytest                    # 54 tests, runs in a few seconds
 ## Project layout
 
 ```
-src/facesentry/      core library (types, synthetic, embeddings, rppg,
-                     frequency, reflectance, fusion, liveness, pipeline, cli)
-tests/               pytest suite
-docs/                architecture + the novel-technique write-up
+src/facesentry/      core library (types, synthetic, embeddings, deep_embeddings,
+                     rppg, frequency, reflectance, fusion, liveness, pipeline, cli)
+tests/test_*.py      FaceSentry pytest suite (+ test_facesentry_pipeline.py)
+docs/facesentry/     this overview + architecture + the novel-technique write-up
 examples/demo.py     runnable end-to-end walkthrough
-.claude/skills/      "facial-antifraud" Claude Skill for working in this repo
+.claude/skills/facial-antifraud/   Claude Skill for working in this project
+.github/workflows/facesentry.yml   FaceSentry demo smoke-test + separation gate
 ```
+
+## Monorepo layout & coordination
+
+This repository is a **monorepo** hosting two independent projects:
+
+| Project | Owns | Front page |
+|---|---|---|
+| **NAPC** (self-driving) | `napc/`, `configs/`, `docs/*.md` (root), `examples/run_demo.py`, `examples/custom_hardware.py`, `.github/workflows/ci.yml`, `.claude/skills/napc-dev/` | root [`README.md`](../../README.md) |
+| **FaceSentry** (this) | `src/facesentry/`, `docs/facesentry/`, `tests/test_facesentry_pipeline.py` + the FaceSentry `test_*.py`, `examples/demo.py`, `.github/workflows/facesentry.yml`, `.claude/skills/facial-antifraud/` | this file |
+
+**Shared, edit-with-care files:** `pyproject.toml` (builds *both* packages),
+`.gitignore`, root `README.md`. To keep the two workstreams from colliding, each
+project keeps its **own** CI workflow file rather than editing the shared one, and
+changes are scoped to the owning project's paths wherever possible. If you must
+touch a shared file, rebase on the latest `main` first and keep the edit minimal
+and additive.
 
 ## License
 

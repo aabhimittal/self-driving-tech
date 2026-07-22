@@ -116,7 +116,7 @@ genuine-vs-attack separation:
 |---|---|
 | Add a new anti-fraud cue | `references/extending.md`, then a new `src/facesentry/<cue>.py` |
 | Tune false-accept / false-reject rate | `FusionConfig` in `src/facesentry/fusion.py` |
-| Plug in a real recognition model | `FaceEmbedder.embed` in `src/facesentry/embeddings.py` |
+| Plug in a real recognition model | `OnnxFaceEmbedder` in `src/facesentry/deep_embeddings.py` (ArcFace/FaceNet); or `FaceEmbedder` in `embeddings.py` |
 | Add / adjust an attack type | `src/facesentry/synthetic.py` (keep identity kind-independent) |
 | Explain the method to someone | `docs/facesentry/novel-techniques.md` |
 | Debug a misclassification | `facesentry signals --kind <k>`, inspect `LivenessSignals` |

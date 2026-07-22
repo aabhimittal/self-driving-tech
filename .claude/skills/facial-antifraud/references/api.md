@@ -24,6 +24,11 @@ docstrings; the theory is in `docs/facesentry/novel-techniques.md`.
   threshold=0.5) -> (matched, sim)`, `.identify(clip, threshold=0.5) ->
   (subject_id|None, sim)`.
 - `cosine_similarity(a, b) -> float`.
+- `deep_embeddings.OnnxFaceEmbedder(model_path=None, *, session=None, input_size=112,
+  layout="NCHW", color="RGB", mean=127.5, std=127.5, standardize=False,
+  normalize_output=True, providers=None)` — real ArcFace/FaceNet backbone behind
+  the `FaceEmbedder` interface. Presets `.arcface(path)`, `.facenet(path)`. Inject
+  `session=` to test without onnxruntime/a model.
 
 ## Anti-fraud signal extractors
 

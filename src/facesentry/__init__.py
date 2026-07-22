@@ -23,6 +23,7 @@ See ``docs/facesentry/novel-techniques.md`` for the method and ``docs/facesentry
 the module layout.
 """
 
+from .deep_embeddings import OnnxFaceEmbedder
 from .embeddings import FaceEmbedder, FaceGallery, cosine_similarity
 from .fusion import FusionConfig, LivenessFuser
 from .liveness import LivenessDetector
@@ -43,6 +44,7 @@ __all__ = [
     "LivenessFuser",
     "FusionConfig",
     "FaceEmbedder",
+    "OnnxFaceEmbedder",
     "FaceGallery",
     "cosine_similarity",
     "FrameSequence",

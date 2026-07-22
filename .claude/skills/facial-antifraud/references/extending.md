@@ -48,14 +48,27 @@ APCER/BPCER rather than hand-editing thresholds elsewhere. The
 
 ## Plug in a real recognition backbone
 
-The numpy embedder is a stand-in. To use ArcFace/FaceNet/etc.:
+The numpy `FaceEmbedder` is a stand-in. For a trained model, use the bundled
+`OnnxFaceEmbedder` (`src/facesentry/deep_embeddings.py`), which wraps any ONNX
+ArcFace/FaceNet behind the same interface:
 
-1. Subclass or replace `FaceEmbedder` so `embed(clip_or_image)` returns an
-   **L2-normalised** vector from your model (pass a `FrameSequence` → use
-   `.mean_frame()`, or accept a single aligned face crop).
-2. Pass it in: `FaceVerifier(embedder=MyEmbedder())` — `FaceGallery` and the
-   pipeline are unchanged.
-3. Re-tune `recognition_threshold` for the new embedding's similarity scale.
+```python
+from facesentry.deep_embeddings import OnnxFaceEmbedder
+verifier = FaceVerifier(embedder=OnnxFaceEmbedder.arcface("arcface.onnx"),
+                        recognition_threshold=0.35)
+```
+
+- `onnxruntime` is optional (`pip install ".[onnx]"`), imported lazily; a
+  `session=` can be injected (that's how the tests run with no model — see
+  `tests/test_deep_embeddings.py`).
+- Presets: `.arcface(...)` (112, BGR, `(x-127.5)/127.5`, NCHW) and `.facenet(...)`
+  (160, RGB, per-image standardise, NHWC). Override any of `input_size / layout /
+  color / mean / std / standardize / normalize_output`.
+- Do face detection + alignment upstream; pass the aligned crop or a clip of them.
+
+To use a totally different model, implement any object with an L2-normalised
+`embed(clip_or_image)` and pass it as `embedder=`. Re-tune `recognition_threshold`
+for the new embedding's similarity scale.
 
 Keep the *robustness contract*: a spoof of a person should still match that
 person (so it's caught by liveness). If your embedder is sensitive to
