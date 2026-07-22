@@ -91,7 +91,7 @@ class LivenessSignals:
     """The raw evidence extracted before fusion.
 
     Every field is scaled to roughly ``[0, 1]`` so weights in the fuser stay
-    interpretable. See ``docs/novel-techniques.md`` for the physical meaning.
+    interpretable. See ``docs/facesentry/novel-techniques.md`` for the physical meaning.
     """
 
     pulse_strength: float  # spectral SNR of the rPPG pulse (higher = clearer)

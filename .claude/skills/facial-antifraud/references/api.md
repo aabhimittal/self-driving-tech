@@ -1,7 +1,7 @@
 # FaceSentry API cheatsheet
 
 Quick reference for the public surface. Full behaviour is in the module
-docstrings; the theory is in `docs/novel-techniques.md`.
+docstrings; the theory is in `docs/facesentry/novel-techniques.md`.
 
 ## Core types (`facesentry.types`)
 

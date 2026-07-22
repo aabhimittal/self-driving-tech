@@ -30,7 +30,7 @@ agreement between the two signals is itself evidence**. A high-quality replay ca
 carry a real pulse (it's a recording of a real person) *and* screen moiré at the
 same time; that pulse/artifact **conflict** never occurs in a genuine capture, so
 PSCC treats it as a strong reject. See
-[`docs/novel-techniques.md`](docs/novel-techniques.md) for the full method.
+[`docs/novel-techniques.md`](novel-techniques.md) for the full method.
 
 ## What each attack trips on
 
@@ -100,12 +100,12 @@ however you like (OpenCV, imageio, PyAV); FaceSentry only needs the array.
              └────────────────────────────────────────────────────────────────────┘
 ```
 
-See [`docs/architecture.md`](docs/architecture.md) for the module-by-module map.
+See [`docs/architecture.md`](architecture.md) for the module-by-module map.
 
 ## Results on the bundled generators
 
 Across 20 synthetic identities × every attack family (see
-[`examples/demo.py`](examples/demo.py) and the test suite):
+[`examples/demo.py`](../../examples/demo.py) and the test suite):
 
 - **End-to-end verification:** 100% correct — 0 false-accepts, 0 false-rejects.
 - **Liveness separation:** genuine liveness scores ≥ 0.99 vs. attacks ≤ 0.49.
@@ -149,7 +149,7 @@ examples/demo.py     runnable end-to-end walkthrough
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../../LICENSE).
 
 ---
 

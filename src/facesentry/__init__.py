@@ -19,7 +19,7 @@ Quick start::
     print(live.summary())   # ACCEPT: alice (live) ...
     print(spoof.summary())  # REJECT: alice recognised but not live ...
 
-See ``docs/novel-techniques.md`` for the method and ``docs/architecture.md`` for
+See ``docs/facesentry/novel-techniques.md`` for the method and ``docs/facesentry/architecture.md`` for
 the module layout.
 """
 

@@ -29,9 +29,9 @@ Read this file first, then open the reference files below only when you need the
 
 ## Orientation — read these before editing
 
-- **Method / theory:** `docs/novel-techniques.md` (the PSCC math and why each
+- **Method / theory:** `docs/facesentry/novel-techniques.md` (the PSCC math and why each
   attack fails). Read it before changing any signal extractor or the fusion.
-- **Module map:** `docs/architecture.md` (what each file does and the data flow).
+- **Module map:** `docs/facesentry/architecture.md` (what each file does and the data flow).
 - **API cheatsheet:** `references/api.md` (types and entry points at a glance).
 - **Extending / tuning:** `references/extending.md` (add a cue, swap the embedder,
   move the operating point without breaking things).
@@ -118,7 +118,7 @@ genuine-vs-attack separation:
 | Tune false-accept / false-reject rate | `FusionConfig` in `src/facesentry/fusion.py` |
 | Plug in a real recognition model | `FaceEmbedder.embed` in `src/facesentry/embeddings.py` |
 | Add / adjust an attack type | `src/facesentry/synthetic.py` (keep identity kind-independent) |
-| Explain the method to someone | `docs/novel-techniques.md` |
+| Explain the method to someone | `docs/facesentry/novel-techniques.md` |
 | Debug a misclassification | `facesentry signals --kind <k>`, inspect `LivenessSignals` |
 
 ## Guardrails

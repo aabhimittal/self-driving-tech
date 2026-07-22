@@ -15,7 +15,7 @@ well-separated regions (forehead, both cheeks) and asks two questions:
 Coherence is what makes this robust: an attacker can add a flicker that looks
 like a pulse, but making it physically consistent across the whole face is far
 harder. This multi-region agreement check is the heart of the novel technique
-(see ``docs/novel-techniques.md``).
+(see ``docs/facesentry/novel-techniques.md``).
 """
 
 from __future__ import annotations
