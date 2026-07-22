@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "facesentry"
+version = "0.1.0"
+description = "AI facial recognition with novel physiological-spectral anti-fraud (fraudster / presentation-attack) detection."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Abhishek Mittal" }]
+keywords = [
+    "facial-recognition",
+    "anti-fraud",
+    "liveness-detection",
+    "presentation-attack-detection",
+    "rppg",
+    "deepfake-detection",
+    "biometrics",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Security",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+images = ["Pillow>=9.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+facesentry = "facesentry.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/aabhimittal/self-driving-tech"
+Source = "https://github.com/aabhimittal/self-driving-tech"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

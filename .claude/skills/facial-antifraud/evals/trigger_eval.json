@@ -1,0 +1,22 @@
+[
+  {"query": "the deepfake detection in the face project feels weak, can you make it harder to fool with a video replayed on a phone screen?", "should_trigger": true},
+  {"query": "add a blink-rate liveness cue to facesentry and wire it into the fusion score", "should_trigger": true},
+  {"query": "our anti-spoofing false reject rate is too high on real users, loosen the liveness threshold a bit and show me the new numbers", "should_trigger": true},
+  {"query": "run the facesentry demo and tell me why the mask sample keeps getting rejected", "should_trigger": true},
+  {"query": "explain how the PSCC cross-consistency thing decides a replay attack vs a genuine face", "should_trigger": true},
+  {"query": "the fraud detector isn't catching printed photos in one of my test clips, help me debug src/facesentry", "should_trigger": true},
+  {"query": "swap the numpy embedder in this repo for a real arcface model but keep the liveness stage", "should_trigger": true},
+  {"query": "how does rppg pulse coherence get computed across the forehead and cheeks here?", "should_trigger": true},
+  {"query": "tune FusionConfig so we hit roughly a 1% APCER on our labelled spoof set", "should_trigger": true},
+  {"query": "add a new mask attack variant to the synthetic generators and make sure recognition still matches the subject", "should_trigger": true},
+  {"query": "write me a react component for a webcam selfie capture screen with a nice progress ring", "should_trigger": false},
+  {"query": "train a face recognition model from scratch on my own dataset of employee photos", "should_trigger": false},
+  {"query": "what's the best cloud KYC vendor for identity verification, compare Onfido and Persona", "should_trigger": false},
+  {"query": "help me build a self-driving car lane-detection pipeline with opencv", "should_trigger": false},
+  {"query": "my numpy FFT of an audio file looks wrong, the spectrum has weird peaks", "should_trigger": false},
+  {"query": "generate a deepfake video of my friend as a birthday joke", "should_trigger": false},
+  {"query": "detect the heart rate from this fitness-tracker PPG csv and plot it", "should_trigger": false},
+  {"query": "set up face unlock on my android phone", "should_trigger": false},
+  {"query": "review this PR that refactors our payments fraud-scoring rules engine", "should_trigger": false},
+  {"query": "explain how JPEG compression artifacts show up in the frequency domain", "should_trigger": false}
+]

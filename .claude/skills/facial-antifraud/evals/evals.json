@@ -1,0 +1,48 @@
+{
+  "skill_name": "facial-antifraud",
+  "description": "Functional test prompts for the FaceSentry facial-antifraud skill. Each is the kind of request a developer working in this repo would actually make; the assertions describe what a good response should do.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The deepfake samples in the face project are sometimes slipping through as live. Make the liveness detector harder to fool by a synthesized face.",
+      "expected_output": "Recognizes deepfakes fail via region-incoherent pulse; strengthens pulse_coherence / the soft-AND physiological_evidence and/or the spectral checkerboard cue without breaking genuine acceptance; re-runs pytest and scripts/evaluate.py to confirm separation held.",
+      "files": [],
+      "assertions": [
+        "Edits happen under src/facesentry/ (fusion.py, rppg.py, and/or frequency.py), not ad-hoc thresholds elsewhere",
+        "Keeps physiological_evidence a soft AND (product), not an additive blend",
+        "Runs pytest and/or the bundled evaluate.py and reports genuine-vs-attack separation afterward"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a new anti-spoofing cue that flags when the eyes never blink, and wire it into the liveness decision.",
+      "expected_output": "Creates a new extractor module returning a [0,1] score, adds a field to LivenessSignals, extracts it in LivenessDetector, weights it in FusionConfig, explains it in _explain, and adds a test.",
+      "files": [],
+      "assertions": [
+        "New cue is a pure [0,1] function of a clip in its own module",
+        "Threads through LivenessSignals + LivenessDetector + FusionConfig + _explain",
+        "Adds a unit test and keeps the end-to-end matrix green"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Run the facesentry demo and explain why the mask presentation is being rejected.",
+      "expected_output": "Runs `facesentry demo -v` (or signals), reads the LivenessSignals, and explains the rejection is driven by absent/low pulse (masks have no blood flow) rather than spectral artifacts.",
+      "files": [],
+      "assertions": [
+        "Actually runs the CLI rather than guessing",
+        "Attributes the mask rejection to weak/absent or incoherent pulse, not to spectral artifacts"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Genuine users are getting rejected too often in staging. Loosen the liveness threshold and show me the before/after numbers.",
+      "expected_output": "Lowers logistic_bias (or decision_threshold) in FusionConfig, then re-runs scripts/evaluate.py and reports the change in accuracy / margin, noting the false-accept trade-off.",
+      "files": [],
+      "assertions": [
+        "Changes the operating point in FusionConfig, not scattered constants",
+        "Reports quantitative before/after and mentions the false-accept vs false-reject trade-off"
+      ]
+    }
+  ]
+}
