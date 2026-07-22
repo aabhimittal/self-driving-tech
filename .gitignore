@@ -27,3 +27,12 @@ htmlcov/
 # Generated artifacts
 *.log
 outputs/
+telemetry*.jsonl
+
+# Model / runtime artifacts (NAPC edge backends)
+*.onnx
+*.engine
+*.tflite
+
+# skill-creator optimization scaffolding (transient)
+.claude/skills/*-workspace/

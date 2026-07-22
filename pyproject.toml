@@ -1,45 +1,57 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "facesentry"
+name = "napc"
 version = "0.1.0"
-description = "AI facial recognition with novel physiological-spectral anti-fraud (fraudster / presentation-attack) detection."
+description = "Neural Adaptive Path Computing — a hardware-agnostic, edge-compute AI self-driving stack (monorepo also hosting the FaceSentry facial-recognition anti-fraud project)"
 readme = "README.md"
-requires-python = ">=3.9"
-license = { file = "LICENSE" }
+requires-python = ">=3.10"
+license = { text = "MIT" }
 authors = [{ name = "Abhishek Mittal" }]
 keywords = [
+    "self-driving",
+    "autonomous-driving",
+    "edge-computing",
+    "adas",
+    "perception",
+    "motion-planning",
     "facial-recognition",
     "anti-fraud",
     "liveness-detection",
     "presentation-attack-detection",
-    "rppg",
-    "deepfake-detection",
-    "biometrics",
 ]
 classifiers = [
-    "Programming Language :: Python :: 3",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
-    "Topic :: Scientific/Engineering :: Image Recognition",
-    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = ["numpy>=1.21"]
+dependencies = [
+    "numpy>=1.23",
+]
 
 [project.optional-dependencies]
+yaml = ["pyyaml>=6.0"]
+onnx = ["onnxruntime>=1.16"]
 images = ["Pillow>=9.0"]
-dev = ["pytest>=7.0"]
-
-[project.scripts]
-facesentry = "facesentry.cli:main"
+dev = ["pytest>=7.0", "pyyaml>=6.0"]
 
 [project.urls]
 Homepage = "https://github.com/aabhimittal/self-driving-tech"
-Source = "https://github.com/aabhimittal/self-driving-tech"
+Repository = "https://github.com/aabhimittal/self-driving-tech"
 
+[project.scripts]
+napc-demo = "napc.cli:main"
+facesentry = "facesentry.cli:main"
+
+# Monorepo: the NAPC package lives at the repo root (napc/) and the FaceSentry
+# package lives under src/ (src/facesentry/). Search both roots.
 [tool.setuptools.packages.find]
-where = ["src"]
+where = [".", "src"]
+include = ["napc*", "facesentry*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
