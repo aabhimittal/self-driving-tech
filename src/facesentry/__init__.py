@@ -23,10 +23,20 @@ See ``docs/facesentry/novel-techniques.md`` for the method and ``docs/facesentry
 the module layout.
 """
 
+from .alignment import align_face
 from .deep_embeddings import OnnxFaceEmbedder
+from .detection import (
+    FaceBox,
+    FaceDetector,
+    MTCNNDetector,
+    RetinaFaceDetector,
+    WholeFrameDetector,
+    align_clip,
+)
 from .embeddings import FaceEmbedder, FaceGallery, cosine_similarity
 from .fusion import FusionConfig, LivenessFuser
 from .liveness import LivenessDetector
+from .pad import PadReport, PadSample, evaluate_pad, synthetic_pad_dataset
 from .pipeline import FaceVerifier
 from .types import (
     FrameSequence,
@@ -47,6 +57,17 @@ __all__ = [
     "OnnxFaceEmbedder",
     "FaceGallery",
     "cosine_similarity",
+    "align_face",
+    "align_clip",
+    "FaceBox",
+    "FaceDetector",
+    "WholeFrameDetector",
+    "MTCNNDetector",
+    "RetinaFaceDetector",
+    "evaluate_pad",
+    "synthetic_pad_dataset",
+    "PadSample",
+    "PadReport",
     "FrameSequence",
     "LivenessSignals",
     "LivenessResult",

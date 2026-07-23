@@ -140,28 +140,48 @@ FaceSentry is designed to be swapped part-by-part:
   embedder handles preprocess → infer → L2-normalise. `FaceGallery` and the whole
   liveness pipeline are unchanged. To use another model, implement any object with
   an L2-normalised `embed(clip_or_image)` and pass it as `embedder=`.
+- **Detection & alignment** — real captures aren't pre-cropped. Put a detector in
+  front and align onto the canonical 5-point template with
+  [`align_clip`](../../src/facesentry/detection.py), which detects **once** and
+  warps every frame with the same transform (so the rPPG pulse survives):
+
+  ```python
+  from facesentry.detection import align_clip, RetinaFaceDetector  # or MTCNNDetector
+  aligned = align_clip(raw_clip, RetinaFaceDetector(), output_size=112)
+  result = verifier.verify(aligned, claimed_id="alice")
+  ```
+  `WholeFrameDetector` (dependency-free) handles already-cropped inputs; the
+  MTCNN/RetinaFace adapters wrap `facenet-pytorch`/`insightface` (optional installs,
+  lazily imported). Align at the model's native resolution — heavy up-sampling
+  smooths the artifacts the spectral cue relies on.
 - **Operating point** — tune `FusionConfig` weights / `logistic_bias` against your
   labelled data to hit a target false-accept rate.
 - **New cues** — each signal lives in its own module (`rppg`, `frequency`,
   `reflectance`); add one and give it a weight in `FusionConfig`.
+- **Validate on real PAD data** — the [`pad`](../../src/facesentry/pad.py) module
+  implements the ISO/IEC 30107-3 metrics (APCER / BPCER / ACER / EER / HTER) and a
+  dataset-agnostic `evaluate_pad`. Run `python examples/pad_benchmark.py` on the
+  synthetic set, then point it at CASIA-FASD / Replay-Attack / OULU-NPU / CelebDF —
+  see [`pad-validation.md`](pad-validation.md).
 
 ## Development
 
 ```bash
 pip install -e ".[dev]"
-pytest                    # 54 tests, runs in a few seconds
+pytest                    # FaceSentry suite, runs in a few seconds
 ```
 
 ## Project layout
 
 ```
-src/facesentry/      core library (types, synthetic, embeddings, deep_embeddings,
-                     rppg, frequency, reflectance, fusion, liveness, pipeline, cli)
+src/facesentry/      core library: types, synthetic, embeddings, deep_embeddings,
+                     detection, alignment, rppg, frequency, reflectance, fusion,
+                     liveness, pipeline, pad, cli
 tests/test_*.py      FaceSentry pytest suite (+ test_facesentry_pipeline.py)
-docs/facesentry/     this overview + architecture + the novel-technique write-up
-examples/demo.py     runnable end-to-end walkthrough
+docs/facesentry/     overview + architecture + novel-techniques + pad-validation
+examples/            demo.py (end-to-end) and pad_benchmark.py (PAD metrics)
 .claude/skills/facial-antifraud/   Claude Skill for working in this project
-.github/workflows/facesentry.yml   FaceSentry demo smoke-test + separation gate
+.github/workflows/facesentry.yml   FaceSentry demo + separation + PAD gates
 ```
 
 ## Monorepo layout & coordination
@@ -171,7 +191,7 @@ This repository is a **monorepo** hosting two independent projects:
 | Project | Owns | Front page |
 |---|---|---|
 | **NAPC** (self-driving) | `napc/`, `configs/`, `docs/*.md` (root), `examples/run_demo.py`, `examples/custom_hardware.py`, `.github/workflows/ci.yml`, `.claude/skills/napc-dev/` | root [`README.md`](../../README.md) |
-| **FaceSentry** (this) | `src/facesentry/`, `docs/facesentry/`, `tests/test_facesentry_pipeline.py` + the FaceSentry `test_*.py`, `examples/demo.py`, `.github/workflows/facesentry.yml`, `.claude/skills/facial-antifraud/` | this file |
+| **FaceSentry** (this) | `src/facesentry/`, `docs/facesentry/`, the FaceSentry `tests/test_*.py`, `examples/demo.py` + `examples/pad_benchmark.py`, `.github/workflows/facesentry.yml`, `.claude/skills/facial-antifraud/` | this file |
 
 **Shared, edit-with-care files:** `pyproject.toml` (builds *both* packages),
 `.gitignore`, root `README.md`. To keep the two workstreams from colliding, each
