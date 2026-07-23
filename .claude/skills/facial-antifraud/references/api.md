@@ -30,6 +30,27 @@ docstrings; the theory is in `docs/facesentry/novel-techniques.md`.
   the `FaceEmbedder` interface. Presets `.arcface(path)`, `.facenet(path)`. Inject
   `session=` to test without onnxruntime/a model.
 
+## Detection & alignment (`facesentry.detection`, `facesentry.alignment`)
+
+- `detection.align_clip(clip, detector=None, *, output_size=112) -> FrameSequence`
+  — detect once on the mean frame, warp **all** frames with the same transform
+  (preserves rPPG). Defaults to `WholeFrameDetector`.
+- Detectors (all yield `list[FaceBox]`, best first): `WholeFrameDetector()`
+  (dependency-free), `MTCNNDetector(model=None, backend="facenet-pytorch"|"mtcnn")`,
+  `RetinaFaceDetector(model=None)` (insightface). Inject `model=` to test/avoid deps.
+- `FaceBox(bbox(4), landmarks(5,2), score)`.
+- `alignment.align_face(image, landmarks(5,2), output_size=112) -> crop`;
+  `similarity_transform(src, dst)` (Umeyama 2x3), `warp_affine(image, M, (h,w))`,
+  `reference_landmarks(output_size)` (ArcFace 5-point template).
+
+## PAD validation (`facesentry.pad`)
+
+- `evaluate_pad(score_fn, samples, *, threshold=None) -> PadReport` — `score_fn:
+  clip -> liveness [0,1]`; `threshold=None` uses the EER threshold. `PadReport`
+  has `apcer/bpcer/acer/eer/hter/apcer_per_pai` and `.format()`.
+- `PadSample(clip, is_bonafide, pai)`; `synthetic_pad_dataset(n_subjects, seeds_per_kind)`.
+- Metric fns: `apcer/bpcer/acer/eer/hter/far_frr/apcer_per_pai` (higher score = bonafide).
+
 ## Anti-fraud signal extractors
 
 - `rppg.analyze_pulse(clip) -> (strength, coherence, bpm)`;

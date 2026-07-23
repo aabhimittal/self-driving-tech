@@ -46,3 +46,15 @@ jobs:
       - name: Quantitative liveness-separation gate
         # Exits non-zero if genuine-vs-attack separation or recognition regresses.
         run: python .claude/skills/facial-antifraud/scripts/evaluate.py --subjects 8 --seeds 2
+      - name: PAD metrics harness gate (ISO/IEC 30107-3)
+        # Runs the PAD harness on the synthetic set and fails if ACER regresses.
+        run: |
+          python - <<'PY'
+          from facesentry.liveness import LivenessDetector
+          from facesentry.pad import evaluate_pad, synthetic_pad_dataset
+          detector = LivenessDetector()
+          dataset = synthetic_pad_dataset(n_subjects=4, seeds_per_kind=1)
+          report = evaluate_pad(lambda c: detector.analyze(c).liveness_score, dataset)
+          print(report.format())
+          assert report.acer < 0.05, f"ACER regressed: {report.acer}"
+          PY

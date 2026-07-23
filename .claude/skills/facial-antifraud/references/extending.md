@@ -74,6 +74,37 @@ Keep the *robustness contract*: a spoof of a person should still match that
 person (so it's caught by liveness). If your embedder is sensitive to
 print/screen artifacts, add a mild low-pass before embedding.
 
+## Wire face detection + alignment (`detection.py`, `alignment.py`)
+
+Real captures aren't pre-cropped, so put detection + alignment in front:
+
+```python
+from facesentry.detection import align_clip, RetinaFaceDetector  # or MTCNNDetector
+aligned = align_clip(raw_clip, RetinaFaceDetector(), output_size=112)
+result = verifier.verify(aligned, claimed_id="alice")
+```
+
+- **Detect once, warp all frames.** `align_clip` detects on the mean frame and
+  reuses one transform for the whole clip. Do **not** re-detect per frame — the
+  jitter destroys the rPPG pulse. This is the key invariant of the front-end.
+- **New detector** = a class with `detect(image) -> list[FaceBox]` (bbox +
+  5 landmarks + score). Wrap real ones with an injectable `model=` (like
+  `MTCNNDetector`/`RetinaFaceDetector`) so tests need no heavy deps or weights.
+- **Alignment** is Umeyama similarity onto the ArcFace 5-point template
+  (`alignment.py`); it's pure numpy and resolution-independent. Align at the
+  model's native size — heavy up-sampling smooths the artifacts the spectral cue
+  needs, so keep the source ≥ the target resolution.
+
+## Validate on a PAD dataset (`pad.py`)
+
+Metrics follow ISO/IEC 30107-3: `evaluate_pad(score_fn, samples)` →
+`PadReport(apcer, bpcer, acer, eer, hter, apcer_per_pai)`. `score_fn` maps a clip
+to a liveness score (higher = bonafide). Write a loader that yields
+`PadSample(aligned_clip, is_bonafide, pai)` for CASIA-FASD / Replay-Attack /
+OULU-NPU / CelebDF (see `docs/facesentry/pad-validation.md`). Tune the operating
+threshold on **dev**, report on **test**. APCER is the **worst** PAI, so always
+break results out per attack type.
+
 ## Add or adjust an attack type (`synthetic.py`)
 
 Attacks live in `generate_sequence`. Two invariants:

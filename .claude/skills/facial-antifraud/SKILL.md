@@ -34,19 +34,24 @@ Read this file first, then open the reference files below only when you need the
 - **Module map:** `docs/facesentry/architecture.md` (what each file does and the data flow).
 - **API cheatsheet:** `references/api.md` (types and entry points at a glance).
 - **Extending / tuning:** `references/extending.md` (add a cue, swap the embedder,
-  move the operating point without breaking things).
+  wire detection/alignment, move the operating point without breaking things).
+- **PAD validation:** `docs/facesentry/pad-validation.md` (APCER/BPCER/ACER/EER
+  metrics and how to benchmark on real datasets).
 
 ## The pipeline in one picture
 
 ```
+raw clip ──[optional] detection.align_clip(detector) ──► aligned clip
 clip (T,H,W,3 float in [0,1])
-  ├─ FaceEmbedder + FaceGallery ──► identity (verify / identify)
+  ├─ FaceEmbedder / OnnxFaceEmbedder + FaceGallery ──► identity (verify / identify)
   └─ LivenessDetector
        ├─ rppg.analyze_pulse ........ pulse_strength, pulse_coherence, bpm
        ├─ frequency.mean_spectral_artifact ... spectral_artifact
        ├─ reflectance.reflectance_consistency . reflectance_consistency
        └─ fusion.LivenessFuser ...... liveness_score + reasons
 FaceVerifier.verify ──► VerificationResult (verified = recognised AND live)
+
+Offline: pad.evaluate_pad(score_fn, samples) ──► APCER/BPCER/ACER/EER/HTER
 ```
 
 Everything consumes a `FrameSequence`, so synthetic clips and real camera frames
@@ -118,6 +123,8 @@ genuine-vs-attack separation:
 | Tune false-accept / false-reject rate | `FusionConfig` in `src/facesentry/fusion.py` |
 | Plug in a real recognition model | `OnnxFaceEmbedder` in `src/facesentry/deep_embeddings.py` (ArcFace/FaceNet); or `FaceEmbedder` in `embeddings.py` |
 | Add / adjust an attack type | `src/facesentry/synthetic.py` (keep identity kind-independent) |
+| Wire face detection / alignment | `src/facesentry/detection.py` + `alignment.py`; use `align_clip` (detect once, warp all frames) |
+| Validate on a PAD dataset | `src/facesentry/pad.py` + `examples/pad_benchmark.py`; see `docs/facesentry/pad-validation.md` |
 | Explain the method to someone | `docs/facesentry/novel-techniques.md` |
 | Debug a misclassification | `facesentry signals --kind <k>`, inspect `LivenessSignals` |
 
